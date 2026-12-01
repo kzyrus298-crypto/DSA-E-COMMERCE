@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banana Store — Official Storefront</title>
+  <link rel="icon" type="image/png" href="IMAGES/banana_favicon_96_vertical.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main Sticky Navigation -->
+  <header class="navbar">
+    <div class="nav-inner container">
+      <a href="#store" class="brand" id="brandHomeBtn">
+        <img src="IMAGES/banana_favicon_96_vertical.png" alt="Banana Store Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Banana Store</span>
+          <span class="brand-tag">Think different.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-btn active" data-view="store">Storefront</button>
+        <button class="nav-btn" data-view="orders">Track Orders <span class="pill-count" id="navOrderCount">0</span></button>
+        <button class="nav-btn" data-view="admin">Admin Portal</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <span class="cart-icon">Bag</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Feedback Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ========================= VIEW 1: STOREFRONT ========================= -->
+  <main id="view-store" class="view-section active">
+    <!-- Hero Carousel -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="hero-slides" id="heroSlides"></div>
+          <button class="hero-arrow prev" id="heroPrev" aria-label="Previous slide">&#10094;</button>
+          <button class="hero-arrow next" id="heroNext" aria-label="Next slide">&#10095;</button>
+          <div class="hero-dots" id="heroDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Controls: Category Tree + Trie Search + Binary Search Price + Merge Sort -->
+    <section class="controls-section container">
+      <div class="category-bar" id="categoryTreeBar" aria-label="Product Categories"></div>
+
+      <div class="toolbar-grid">
+        <div class="search-box-wrap">
+          <label for="searchInput" class="sr-only">Search Banana products</label>
+          <input
+            type="text"
+            id="searchInput"
+            class="input-control"
+            placeholder="Search by model, color, chip (e.g. 'pink', '16', 'a18', 'usb-c')..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+          <div id="trieAutocomplete" class="autocomplete-dropdown hidden"></div>
+        </div>
+
+        <div class="price-filter-group">
+          <div class="price-inputs">
+            <input type="number" id="minPriceInput" class="input-control small" placeholder="Min ₱" min="0" step="1000" />
+            <span class="range-sep">–</span>
+            <input type="number" id="maxPriceInput" class="input-control small" placeholder="Max ₱" min="0" step="1000" />
+            <button type="button" id="applyPriceBtn" class="btn btn-secondary btn-sm">Filter</button>
+          </div>
+          <div class="price-presets">
+            <button type="button" class="preset-chip active" data-min="" data-max="">All</button>
+            <button type="button" class="preset-chip" data-min="0" data-max="25000">Under ₱25k</button>
+            <button type="button" class="preset-chip" data-min="45000" data-max="55000">₱45k–₱55k</button>
+            <button type="button" class="preset-chip" data-min="55000" data-max="">₱55k+</button>
+          </div>
+        </div>
+
+        <div class="sort-box">
+          <label for="sortSelect" class="sort-label">Sort by:</label>
+          <select id="sortSelect" class="input-control">
+            <option value="featured">Featured Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-meta-bar">
+        <span id="resultsSummary">Showing 9 products</span>
+      </div>
+    </section>
+
+    <!-- Product Catalog Grid -->
+    <section class="catalog-section container">
+      <div id="productGrid" class="product-grid"></div>
+      <div id="emptyCatalogState" class="empty-state hidden">
+        <h3>No matching Banana devices found</h3>
+        <p>Try clearing your search prefix or widening your price range filter.</p>
+        <button type="button" id="resetFiltersBtn" class="btn btn-primary">Reset All Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================= VIEW 2: ORDER TRACKER ========================= -->
+  <section id="view-orders" class="view-section container">
+    <div class="section-header">
+      <div>
+        <h2>Order Lookup &amp; Fulfillment Status</h2>
+        <p class="muted">Enter your Order ID to view real-time fulfillment and delivery status.</p>
+      </div>
+    </div>
+
+    <div class="card lookup-card">
+      <form id="orderLookupForm" class="lookup-form">
+        <input type="text" id="orderLookupInput" class="input-control" placeholder="Enter Order ID (e.g. BN-2026-1001)" />
+        <button type="submit" class="btn btn-primary">Track Order</button>
+      </form>
+      <div id="orderLookupResult" class="order-detail-box hidden"></div>
+    </div>
+
+    <h3 class="sub-heading">Recent Orders</h3>
+    <div id="ordersHistoryList" class="orders-list-grid"></div>
+  </section>
+
+  <!-- ========================= VIEW 3: ADMIN PORTAL ========================= -->
+  <section id="view-admin" class="view-section container">
+    <div class="section-header">
+      <div>
+        <h2>Admin Inventory &amp; Order Dispatch Portal</h2>
+        <p class="muted">Manage product inventory, pricing, stock levels, and order fulfillment.</p>
+      </div>
+      <button type="button" id="resetDemoDataBtn" class="btn btn-outline-danger btn-sm">Reset Demo Data</button>
+    </div>
+
+    <div class="kpi-grid" id="adminKpiGrid"></div>
+
+    <div class="admin-split">
+      <!-- Order Dispatch Queue -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>Order Dispatch Engine</h3>
+            <p class="muted small-text">Express orders are prioritized ahead of Standard delivery orders.</p>
+          </div>
+          <button type="button" id="dispatchNextOrderBtn" class="btn btn-primary btn-sm">Dispatch Next Order</button>
+        </div>
+
+        <div class="queues-columns">
+          <div class="queue-panel">
+            <h4>Express Priority Queue (<span id="heapCount">0</span>)</h4>
+            <div id="expressHeapList" class="queue-items"></div>
+          </div>
+          <div class="queue-panel">
+            <h4>Standard Queue (<span id="fifoCount">0</span>)</h4>
+            <div id="standardQueueList" class="queue-items"></div>
+          </div>
+        </div>
+
+        <h4 class="mt-16">Active &amp; Completed Orders</h4>
+        <div id="adminAllOrdersList" class="admin-orders-mini"></div>
+      </div>
+
+      <!-- Product CRUD Form -->
+      <div class="card">
+        <h3 id="adminFormTitle">Add New Product SKU</h3>
+        <form id="adminProductForm" class="admin-form" novalidate>
+          <input type="hidden" id="adminEditId" />
+          <div class="form-row">
+            <label for="prodName">Product Name *</label>
+            <input type="text" id="prodName" class="input-control" placeholder="e.g. Banana iPhone 16 Pro — Titanium" required />
+          </div>
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="prodCategory">Category *</label>
+              <select id="prodCategory" class="input-control">
+                <option value="banana-16">Banana 16 Series</option>
+                <option value="banana-15">Banana 15 Series</option>
+                <option value="classic-retro">Classic Retro</option>
+                <option value="audio-power">Power &amp; Audio</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="prodImage">Image Asset</label>
+              <select id="prodImage" class="input-control">
+                <option value="IMAGES/bluenga.png">Cobalt Blue (bluenga.png)</option>
+                <option value="IMAGES/blacknga.png">Midnight Black (blacknga.png)</option>
+                <option value="IMAGES/rednga.png">Crimson Red (rednga.png)</option>
+                <option value="IMAGES/pinknga.png">Blossom Pink (pinknga.png)</option>
+                <option value="IMAGES/orangenga.png">Sunset Orange (orangenga.png)</option>
+                <option value="IMAGES/whitenga.png">Starlight White (whitenga.png)</option>
+                <option value="IMAGES/backnga.png">Classic Retro (backnga.png)</option>
+                <option value="IMAGES/banana_favicon_96_vertical.png">Banana Logo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="prodPrice">Price (₱) *</label>
+              <input type="number" id="prodPrice" class="input-control" placeholder="59990" min="1" required />
+            </div>
+            <div class="form-row">
+              <label for="prodStock">Stock Qty *</label>
+              <input type="number" id="prodStock" class="input-control" placeholder="10" min="0" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="prodChip">Key Spec / Chip</label>
+            <input type="text" id="prodChip" class="input-control" placeholder="A18 Bionic Chip" />
+          </div>
+          <div class="form-row">
+            <label for="prodDesc">Description</label>
+            <textarea id="prodDesc" class="input-control" rows="2" placeholder="Short product overview..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="adminSaveBtn">Save Product</button>
+            <button type="button" class="btn btn-secondary hidden" id="adminCancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="card mt-20">
+      <h3>Catalog Inventory</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU ID</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminInventoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PRODUCT DETAIL MODAL ========================= -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalProdName">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================= SLIDE-OVER CART DRAWER ========================= -->
+  <div id="cartOverlay" class="drawer-backdrop hidden"></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h3>Your Shopping Bag</h3>
+      <button type="button" class="modal-close" id="closeCartBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div id="cartItemsContainer" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promoCodeInput" class="input-control" placeholder="Promo code (e.g. BANANA10, STUDENT500)" />
+        <button type="button" id="applyPromoBtn" class="btn btn-secondary btn-sm">Apply</button>
+      </div>
+      <div id="promoFeedback" class="small-text"></div>
+      <div class="totals-breakdown" id="cartTotals"></div>
+      <button type="button" id="proceedCheckoutBtn" class="btn btn-primary btn-block">Proceed to Simulated Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ========================= SIMULATED CHECKOUT MODAL ========================= -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">&times;</button>
+      <h3 id="checkoutModalTitle">Simulated E-Commerce Checkout</h3>
+      <div class="sim-warning">
+        <strong>Simulation Notice:</strong> Academic prototype only. Do not enter real credit card numbers or sensitive personal data.
+      </div>
+      <form id="checkoutForm" class="admin-form" novalidate>
+        <div class="form-row">
+          <label for="chkName">Full Name *</label>
+          <input type="text" id="chkName" class="input-control" placeholder="Juan Dela Cruz" required />
+        </div>
+        <div class="form-two-col">
+          <div class="form-row">
+            <label for="chkEmail">Email Address *</label>
+            <input type="email" id="chkEmail" class="input-control" placeholder="juan@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="chkPhone">PH Mobile Number *</label>
+            <input type="tel" id="chkPhone" class="input-control" placeholder="09171234567" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="chkAddress">Complete Delivery Address *</label>
+          <textarea id="chkAddress" class="input-control" rows="2" placeholder="House/Unit No., Street, Barangay, City" required></textarea>
+        </div>
+        <div class="form-two-col">
+          <div class="form-row">
+            <label for="chkDelivery">Delivery Speed *</label>
+            <select id="chkDelivery" class="input-control">
+              <option value="standard">Standard Delivery (Free)</option>
+              <option value="express">Express Same-Day Delivery (+₱250)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="chkPayment">Simulated Payment *</label>
+            <select id="chkPayment" class="input-control">
+              <option value="gcash-sim">GCash (Simulated)</option>
+              <option value="maya-sim">Maya (Simulated)</option>
+              <option value="cod-sim">Cash on Delivery (Simulated)</option>
+              <option value="card-sim">Demo Payment Token (No Card Needed)</option>
+            </select>
+          </div>
+        </div>
+        <div id="checkoutErrors" class="error-box hidden"></div>
+        <div id="checkoutSummaryBox" class="checkout-summary-box"></div>
+        <button type="submit" class="btn btn-primary btn-block">Place Simulated Order</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Banana Store</strong> &copy; 2026
+      </div>
+      <div class="muted small-text">
+        Think different. Built for what&apos;s next.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dsa.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
