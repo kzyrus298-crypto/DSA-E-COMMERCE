@@ -1,9 +1,3 @@
-/**
- * js/data.js
- * Synthetic sample catalog, category taxonomy, sample orders, promo codes,
- * and DSA rubric reference data (pseudocode, Big-O, trade-offs) for Banana Store.
- */
-
 (function (global) {
   'use strict';
 
@@ -34,7 +28,7 @@
     {
       image: 'IMAGES/slide1.png',
       eyebrow: 'NEW ARRIVAL • BANANA STORE',
-      title: 'iPhone 15 — Blossom Pink Edition',
+      title: 'iPhone 15 Blossom Pink Edition',
       subtitle: '48MP Main Camera • A16 Bionic Chip • Super Retina XDR Display • USB-C.',
       ctaText: 'Shop Banana 15 Series',
       targetProductId: 'BN-15-PNK'
@@ -60,7 +54,7 @@
   const INITIAL_PRODUCTS = [
     {
       id: 'BN-16-BLU',
-      name: 'Banana iPhone 16 — Cobalt Blue',
+      name: 'Banana iPhone 16 Cobalt Blue',
       series: 'Banana 16 Series',
       category: 'banana-16',
       price: 59990,
@@ -82,7 +76,7 @@
     },
     {
       id: 'BN-16-BLK',
-      name: 'Banana iPhone 16 — Midnight Black',
+      name: 'Banana iPhone 16 Midnight Black',
       series: 'Banana 16 Series',
       category: 'banana-16',
       price: 59990,
@@ -104,7 +98,7 @@
     },
     {
       id: 'BN-16-RED',
-      name: 'Banana iPhone 16 — Crimson Red',
+      name: 'Banana iPhone 16 Crimson Red',
       series: 'Banana 16 Series',
       category: 'banana-16',
       price: 61990,
@@ -126,7 +120,7 @@
     },
     {
       id: 'BN-15-PNK',
-      name: 'Banana iPhone 15 — Blossom Pink',
+      name: 'Banana iPhone 15 Blossom Pink',
       series: 'Banana 15 Series',
       category: 'banana-15',
       price: 49990,
@@ -148,7 +142,7 @@
     },
     {
       id: 'BN-15-ORG',
-      name: 'Banana iPhone 15 — Sunset Orange',
+      name: 'Banana iPhone 15 Sunset Orange',
       series: 'Banana 15 Series',
       category: 'banana-15',
       price: 48990,
@@ -170,7 +164,7 @@
     },
     {
       id: 'BN-15-WHT',
-      name: 'Banana iPhone 15 — Starlight White',
+      name: 'Banana iPhone 15 Starlight White',
       series: 'Banana 15 Series',
       category: 'banana-15',
       price: 47990,
@@ -213,28 +207,6 @@
       description: 'Nostalgic stainless-steel band and glossy obsidian back glass with the iconic Banana crest for collectors and minimalists.'
     },
     {
-      id: 'BN-15-PRO-BUNDLE',
-      name: 'Banana 15 Duo Creator Pack (Pink + White)',
-      series: 'Banana 15 Series',
-      category: 'banana-15',
-      price: 92990,
-      originalPrice: 99990,
-      stock: 4,
-      rating: 5.0,
-      reviewsCount: 27,
-      chip: 'Dual A16 Bionic',
-      camera: '48MP Main Cameras',
-      display: 'Dual 6.1" Super Retina XDR',
-      port: 'USB-C Dual Kit',
-      colors: ['Blossom Pink + Starlight White'],
-      storages: ['256GB Pair'],
-      image: 'IMAGES/slide1.png',
-      gallery: ['IMAGES/slide1.png', 'IMAGES/pinknga.png', 'IMAGES/whitenga.png'],
-      tags: ['bundle', 'couple', 'duo', 'iphone', '15', 'creator'],
-      badge: 'Bundle Save ₱7K',
-      description: 'Two unlocked Banana iPhone 15 units bundled for couples, content studios, or small-business teams.'
-    },
-    {
       id: 'BN-PWR-KIT',
       name: 'Banana 35W Dual USB-C MagCharge Kit',
       series: 'Power & Audio',
@@ -264,68 +236,7 @@
     DSA2026: { type: 'percent', value: 0.15, minSubtotal: 30000, label: '15% Flagship Promo' }
   };
 
-  const INITIAL_ORDERS = [
-    {
-      orderId: 'BN-2026-1001',
-      customerName: 'Maria Clara Santos',
-      email: 'maria.santos@example.com',
-      phone: '09171234567',
-      address: '142 Katipunan Ave, Quezon City, Metro Manila',
-      deliveryTier: 'express',
-      priorityRank: 1,
-      paymentMethod: 'gcash-sim',
-      items: [
-        { productId: 'BN-16-BLU', name: 'Banana iPhone 16 — Cobalt Blue', variant: '256GB', price: 59990, quantity: 1 }
-      ],
-      subtotal: 59990,
-      discount: 0,
-      shippingFee: 250,
-      total: 60240,
-      status: 'Queued (Express)',
-      createdAtMs: Date.now() - 1000 * 60 * 42,
-      createdAt: new Date(Date.now() - 1000 * 60 * 42).toLocaleString()
-    },
-    {
-      orderId: 'BN-2026-1002',
-      customerName: 'Juan Dela Cruz',
-      email: 'juan.dc@example.com',
-      phone: '09189876543',
-      address: '88 Taft Ave, Malate, Manila',
-      deliveryTier: 'standard',
-      priorityRank: 3,
-      paymentMethod: 'cod-sim',
-      items: [
-        { productId: 'BN-15-PNK', name: 'Banana iPhone 15 — Blossom Pink', variant: '128GB', price: 49990, quantity: 1 }
-      ],
-      subtotal: 49990,
-      discount: 500,
-      shippingFee: 0,
-      total: 49490,
-      status: 'Queued (Standard)',
-      createdAtMs: Date.now() - 1000 * 60 * 28,
-      createdAt: new Date(Date.now() - 1000 * 60 * 28).toLocaleString()
-    },
-    {
-      orderId: 'BN-2026-1003',
-      customerName: 'Alyssa Reyes',
-      email: 'alyssa.r@example.com',
-      phone: '09954443322',
-      address: '21 Ayala Triangle, Makati City',
-      deliveryTier: 'express',
-      priorityRank: 1,
-      paymentMethod: 'maya-sim',
-      items: [
-        { productId: 'BN-16-BLK', name: 'Banana iPhone 16 — Midnight Black', variant: '512GB', price: 59990, quantity: 1 }
-      ],
-      subtotal: 59990,
-      discount: 5999,
-      shippingFee: 250,
-      total: 54241,
-      status: 'Processing',
-      createdAtMs: Date.now() - 1000 * 60 * 15,
-      createdAt: new Date(Date.now() - 1000 * 60 * 15).toLocaleString()
-    }
-  ];
+  const INITIAL_ORDERS = [];
 
   const DSA_DOCS = {
     complexityRows: [

@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banana Store — Official Storefront</title>
+  <title>RETFLAG — Official Storefront</title>
   <link rel="icon" type="image/png" href="IMAGES/banana_favicon_96_vertical.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <!-- Main Sticky Navigation -->
+
   <header class="navbar">
     <div class="nav-inner container">
       <a href="#store" class="brand" id="brandHomeBtn">
@@ -34,10 +35,10 @@
     </div>
   </header>
 
-  <!-- Toast Feedback Container -->
+
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-  <!-- ========================= VIEW 1: STOREFRONT ========================= -->
+ 
   <main id="view-store" class="view-section active">
     <!-- Hero Carousel -->
     <section class="hero-section">
@@ -51,7 +52,7 @@
       </div>
     </section>
 
-    <!-- Store Controls: Category Tree + Trie Search + Binary Search Price + Merge Sort -->
+    
     <section class="controls-section container">
       <div class="category-bar" id="categoryTreeBar" aria-label="Product Categories"></div>
 
@@ -101,7 +102,6 @@
       </div>
     </section>
 
-    <!-- Product Catalog Grid -->
     <section class="catalog-section container">
       <div id="productGrid" class="product-grid"></div>
       <div id="emptyCatalogState" class="empty-state hidden">
@@ -112,7 +112,7 @@
     </section>
   </main>
 
-  <!-- ========================= VIEW 2: ORDER TRACKER ========================= -->
+
   <section id="view-orders" class="view-section container">
     <div class="section-header">
       <div>
@@ -133,7 +133,7 @@
     <div id="ordersHistoryList" class="orders-list-grid"></div>
   </section>
 
-  <!-- ========================= VIEW 3: ADMIN PORTAL ========================= -->
+  
   <section id="view-admin" class="view-section container">
     <div class="section-header">
       <div>
@@ -146,7 +146,7 @@
     <div class="kpi-grid" id="adminKpiGrid"></div>
 
     <div class="admin-split">
-      <!-- Order Dispatch Queue -->
+
       <div class="card">
         <div class="card-header-row">
           <div>
@@ -171,7 +171,7 @@
         <div id="adminAllOrdersList" class="admin-orders-mini"></div>
       </div>
 
-      <!-- Product CRUD Form -->
+   
       <div class="card">
         <h3 id="adminFormTitle">Add New Product SKU</h3>
         <form id="adminProductForm" class="admin-form" novalidate>
@@ -230,7 +230,7 @@
       </div>
     </div>
 
-    <!-- Inventory Table -->
+   
     <div class="card mt-20">
       <h3>Catalog Inventory</h3>
       <div class="table-wrap">
@@ -251,7 +251,7 @@
     </div>
   </section>
 
-  <!-- ========================= PRODUCT DETAIL MODAL ========================= -->
+  
   <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalProdName">
     <div class="modal-dialog modal-lg">
       <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
@@ -259,7 +259,7 @@
     </div>
   </div>
 
-  <!-- ========================= SLIDE-OVER CART DRAWER ========================= -->
+  
   <div id="cartOverlay" class="drawer-backdrop hidden"></div>
   <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Bag">
     <div class="drawer-header">
@@ -278,7 +278,6 @@
     </div>
   </aside>
 
-  <!-- ========================= SIMULATED CHECKOUT MODAL ========================= -->
   <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">&times;</button>

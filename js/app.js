@@ -1,14 +1,9 @@
-/**
- * js/app.js
- * Main Application Controller for Banana Store (COMP 006 - Elective FE1)
- */
-
 (function () {
   'use strict';
 
   const DSA = window.BananaDSA;
   const Data = window.BananaData;
-  const STORAGE_KEY = 'banana_store_state_v2';
+  const STORAGE_KEY = 'banana_store_state_v4';
 
   const state = {
     products: [],
@@ -31,7 +26,6 @@
     lastTestRun: null
   };
 
-  /* --------------------------- Utilities --------------------------- */
   const formatPHP = (num) => '₱' + Number(num || 0).toLocaleString('en-PH');
 
   function escapeHtml(str) {
@@ -59,7 +53,7 @@
     }, 3400);
   }
 
-  /* --------------------------- Persistence & DSA Sync --------------------------- */
+
   function saveState() {
     try {
       const payload = {
@@ -80,7 +74,7 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.products) && parsed.products.length > 0) {
-          state.products = parsed.products;
+          state.products = parsed.products.filter((p) => p.id !== 'BN-15-PRO-BUNDLE');
         }
         if (Array.isArray(parsed.orders)) {
           state.orders = parsed.orders;
@@ -94,7 +88,7 @@
         return;
       }
     } catch (e) {
-      // Fallback to defaults
+      
     }
 
     state.products = Data.INITIAL_PRODUCTS.map((p) => ({ ...p }));
@@ -126,7 +120,7 @@
     state.categoryTree = new DSA.CategoryTree(buildCategoryTree(Data.CATEGORY_TREE_DATA));
   }
 
-  /* --------------------------- Navigation --------------------------- */
+
   function switchView(viewName) {
     state.activeView = viewName;
     document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
@@ -141,7 +135,6 @@
     if (viewName === 'dsa') renderDSALab();
   }
 
-  /* --------------------------- Hero Carousel --------------------------- */
   let heroTimer = null;
 
   function renderHero() {
@@ -204,7 +197,6 @@
     }, 5500);
   }
 
-  /* --------------------------- Storefront Filtering & Sorting --------------------------- */
   function renderCategoryBar() {
     const container = document.getElementById('categoryTreeBar');
     const flatCategories = state.categoryTree.flatten();
@@ -362,7 +354,7 @@
     });
   }
 
-  /* --------------------------- Product Detail Modal --------------------------- */
+ 
   function openProductModal(productId) {
     // O(1) HashMap lookup with live telemetry
     const product = state.productMap.get(productId);
@@ -466,7 +458,7 @@
     document.getElementById(id).classList.add('hidden');
   }
 
-  /* --------------------------- Shopping Cart & Promo Logic --------------------------- */
+ 
   function addToCart(productId, quantity = 1, variant = null) {
     const product = state.productMap.get(productId);
     if (!product) {
@@ -628,16 +620,17 @@
   }
 
   function openCartDrawer() {
-    document.getElementById('cartOverlay').classList.remove('hidden');
+    const overlay = document.getElementById('cartOverlay');
+    if (overlay) overlay.classList.remove('hidden');
     document.getElementById('cartDrawer').classList.add('open');
   }
 
   function closeCartDrawer() {
-    document.getElementById('cartOverlay').classList.add('hidden');
+    const overlay = document.getElementById('cartOverlay');
+    if (overlay) overlay.classList.add('hidden');
     document.getElementById('cartDrawer').classList.remove('open');
   }
 
-  /* --------------------------- Simulated Checkout --------------------------- */
   function openCheckoutModal() {
     closeCartDrawer();
     document.getElementById('checkoutErrors').classList.add('hidden');
@@ -737,7 +730,7 @@
     renderOrderDetail(newOrder);
   }
 
-  /* --------------------------- Order Tracking View --------------------------- */
+
   function updateNavOrderCount() {
     document.getElementById('navOrderCount').textContent = state.orders.length;
   }
@@ -828,7 +821,6 @@
     });
   }
 
-  /* --------------------------- Admin Portal --------------------------- */
   function renderAdminView() {
     const totalRevenue = state.orders.reduce((s, o) => s + o.total, 0);
     const lowStockCount = state.products.filter((p) => p.stock <= 6).length;
@@ -1053,7 +1045,6 @@
     showToast(`Deleted SKU ${sku} from catalog.`, 'info');
   }
 
-  /* --------------------------- DSA & QA Testing Lab --------------------------- */
   function renderTelemetry() {
     const label = document.getElementById('telemetryCountLabel');
     if (label) {
@@ -1172,7 +1163,7 @@
       .join('');
   }
 
-  /* --------------------------- Event Binding --------------------------- */
+
   function bindEvents() {
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -1183,7 +1174,6 @@
       switchView('store');
     });
 
-    // Hero arrows
     document.getElementById('heroPrev').addEventListener('click', () => {
       state.heroIndex = (state.heroIndex - 1 + Data.HERO_SLIDES.length) % Data.HERO_SLIDES.length;
       updateHeroSlide();
@@ -1193,7 +1183,7 @@
       updateHeroSlide();
     });
 
-    // Search + Trie Autocomplete
+
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     searchInput.addEventListener('input', (e) => {
@@ -1215,7 +1205,7 @@
       }
     });
 
-    // Price Filter + Presets
+
     document.getElementById('applyPriceBtn').addEventListener('click', () => {
       state.minPrice = document.getElementById('minPriceInput').value;
       state.maxPrice = document.getElementById('maxPriceInput').value;
@@ -1256,10 +1246,11 @@
       renderCatalog();
     });
 
-    // Cart Drawer & Promo
+   
     document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
     document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
-    document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+    const cartOverlay = document.getElementById('cartOverlay');
+    if (cartOverlay) cartOverlay.addEventListener('click', closeCartDrawer);
 
     document.getElementById('applyPromoBtn').addEventListener('click', () => {
       const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
@@ -1278,7 +1269,7 @@
       showToast(`Promo code ${code} applied!`, 'success');
     });
 
-    // Modals
+
     document.getElementById('closeProductModal').addEventListener('click', () => closeModal('productModal'));
     document.getElementById('productModal').addEventListener('click', (e) => {
       if (e.target.id === 'productModal') closeModal('productModal');
@@ -1292,7 +1283,7 @@
     document.getElementById('chkDelivery').addEventListener('change', updateCheckoutSummary);
     document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
 
-    // Order Lookup
+   
     document.getElementById('orderLookupForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('orderLookupInput').value.trim().toUpperCase();
@@ -1300,7 +1291,7 @@
       renderOrderDetail(order);
     });
 
-    // Admin Events
+  
     document.getElementById('dispatchNextOrderBtn').addEventListener('click', dispatchNextOrder);
     document.getElementById('adminProductForm').addEventListener('submit', handleAdminProductSave);
     document.getElementById('adminCancelEditBtn').addEventListener('click', resetAdminForm);
@@ -1317,7 +1308,7 @@
       showToast('Demo catalog & queues reset to initial sample state.', 'info');
     });
 
-    // DSA Lab Events (guarded if UI tab is omitted)
+  
     const clearTelBtn = document.getElementById('clearTelemetryBtn');
     if (clearTelBtn) clearTelBtn.addEventListener('click', () => DSA.telemetry.clear());
     const runTestsBtn = document.getElementById('runTestsBtn');
@@ -1335,7 +1326,7 @@
     });
   }
 
-  /* --------------------------- Bootstrap --------------------------- */
+
   function init() {
     loadState();
     rebuildDataStructures();

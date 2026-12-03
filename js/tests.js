@@ -1,8 +1,3 @@
-/**
- * js/tests.js
- * Automated Test Suite covering Normal, Invalid, Boundary, and Error test cases
- * for Banana Store Data Structures, Algorithms, and Validation Logic.
- */
 
 (function (global) {
   'use strict';

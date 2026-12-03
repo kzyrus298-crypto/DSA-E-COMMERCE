@@ -1,27 +1,8 @@
-/**
- * js/dsa.js
- * Custom Data Structures and Algorithms for Banana Store (COMP 006 / Elective FE1)
- *
- * Implemented Data Structures:
- *  1. ProductHashMap       - Chained Hash Table with polynomial rolling hash & dynamic rehashing (O(1) avg lookup)
- *  2. SearchTrie           - Prefix Tree for real-time product search & autocomplete (O(L) lookup)
- *  3. CategoryTree         - N-ary Tree with DFS traversal for hierarchical category filtering
- *  4. OrderQueue           - Linked-node FIFO Queue for standard order processing (O(1) enqueue/dequeue)
- *  5. ExpressOrderMinHeap  - Binary Min-Heap Priority Queue for express/priority order dispatch (O(log n))
- *
- * Implemented Algorithms:
- *  1. mergeSortProducts    - Stable O(n log n) Merge Sort with configurable comparators
- *  2. binarySearchByPrice  - O(log n) lower/upper bound Binary Search on price-sorted array
- *  3. validateOrderInput   - Deterministic validation rules for cart, stock, and checkout inputs
- */
+
 
 (function (global) {
   'use strict';
 
-  /**
-   * Lightweight telemetry collector so the UI's "DSA Inspector" can display
-   * real-time operations, comparisons, bucket hits, and Big-O execution notes.
-   */
   class DSATelemetry {
     constructor(maxEntries = 30) {
       this.maxEntries = maxEntries;
@@ -72,10 +53,6 @@
       this.collisions = 0;
     }
 
-    /**
-     * Polynomial rolling hash function over string key.
-     * Uses prime base 31 modulo current bucket capacity.
-     */
     _hash(key) {
       const str = String(key);
       let hash = 0;
