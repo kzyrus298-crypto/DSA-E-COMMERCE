@@ -13,13 +13,6 @@
           { id: 'banana-15', label: 'Banana 15 Series', children: [] },
           { id: 'classic-retro', label: 'Classic Retro', children: [] }
         ]
-      },
-      {
-        id: 'accessories',
-        label: 'Accessories',
-        children: [
-          { id: 'audio-power', label: 'Power & Audio', children: [] }
-        ]
       }
     ]
   };
@@ -205,28 +198,6 @@
       tags: ['classic', 'retro', 'vintage', '4s', 'collector', 'budget'],
       badge: 'Collector',
       description: 'Nostalgic stainless-steel band and glossy obsidian back glass with the iconic Banana crest for collectors and minimalists.'
-    },
-    {
-      id: 'BN-PWR-KIT',
-      name: 'Banana 35W Dual USB-C MagCharge Kit',
-      series: 'Power & Audio',
-      category: 'audio-power',
-      price: 2490,
-      originalPrice: 2990,
-      stock: 35,
-      rating: 4.7,
-      reviewsCount: 198,
-      chip: 'GaN Smart Power IC',
-      camera: 'Safe Thermal Control',
-      display: 'LED Charge Indicator',
-      port: 'Dual USB-C PD 35W',
-      colors: ['Banana Gold', 'Starlight White'],
-      storages: ['2m Braided Cable'],
-      image: 'IMAGES/front.png',
-      gallery: ['IMAGES/front.png'],
-      tags: ['charger', 'usb-c', 'power', 'accessory', 'cable', 'fast charge'],
-      badge: 'Essential',
-      description: 'Compact GaN fast-charging adapter engineered for Banana iPhone 15 and 16 models—charges 0 to 50% in 27 minutes.'
     }
   ];
 

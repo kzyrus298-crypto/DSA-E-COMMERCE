@@ -3,7 +3,7 @@
 
   const DSA = window.BananaDSA;
   const Data = window.BananaData;
-  const STORAGE_KEY = 'banana_store_state_v4';
+  const STORAGE_KEY = 'banana_store_state_v5';
 
   const state = {
     products: [],
@@ -88,7 +88,7 @@
         return;
       }
     } catch (e) {
-      
+
     }
 
     state.products = Data.INITIAL_PRODUCTS.map((p) => ({ ...p }));
@@ -354,7 +354,7 @@
     });
   }
 
- 
+
   function openProductModal(productId) {
     // O(1) HashMap lookup with live telemetry
     const product = state.productMap.get(productId);
@@ -458,7 +458,7 @@
     document.getElementById(id).classList.add('hidden');
   }
 
- 
+
   function addToCart(productId, quantity = 1, variant = null) {
     const product = state.productMap.get(productId);
     if (!product) {
@@ -542,7 +542,7 @@
       container.innerHTML = `
         <div class="empty-state" style="margin-top:20px;">
           <p class="muted">Your Banana Bag is empty.</p>
-          <p class="small-text muted">Browse Banana iPhone 16, 15, or Accessories to begin the e-commerce flow.</p>
+          <p class="small-text muted">Browse Banana iPhone 16, 15, or Classic Retro to begin the e-commerce flow.</p>
         </div>
       `;
       checkoutBtn.disabled = true;
@@ -971,8 +971,7 @@
     const categoryNames = {
       'banana-16': 'Banana 16 Series',
       'banana-15': 'Banana 15 Series',
-      'classic-retro': 'Classic Retro',
-      'audio-power': 'Power & Audio'
+      'classic-retro': 'Classic Retro'
     };
 
     const candidate = {
@@ -1246,7 +1245,7 @@
       renderCatalog();
     });
 
-   
+
     document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
     document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
     const cartOverlay = document.getElementById('cartOverlay');
@@ -1283,7 +1282,7 @@
     document.getElementById('chkDelivery').addEventListener('change', updateCheckoutSummary);
     document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
 
-   
+
     document.getElementById('orderLookupForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const id = document.getElementById('orderLookupInput').value.trim().toUpperCase();
@@ -1291,7 +1290,7 @@
       renderOrderDetail(order);
     });
 
-  
+
     document.getElementById('dispatchNextOrderBtn').addEventListener('click', dispatchNextOrder);
     document.getElementById('adminProductForm').addEventListener('submit', handleAdminProductSave);
     document.getElementById('adminCancelEditBtn').addEventListener('click', resetAdminForm);
@@ -1308,7 +1307,7 @@
       showToast('Demo catalog & queues reset to initial sample state.', 'info');
     });
 
-  
+
     const clearTelBtn = document.getElementById('clearTelemetryBtn');
     if (clearTelBtn) clearTelBtn.addEventListener('click', () => DSA.telemetry.clear());
     const runTestsBtn = document.getElementById('runTestsBtn');

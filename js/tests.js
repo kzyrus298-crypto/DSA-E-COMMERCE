@@ -1,4 +1,3 @@
-
 (function (global) {
   'use strict';
 
@@ -60,7 +59,7 @@
       'Normal',
       'Trie Prefix Search',
       'SearchTrie.searchQuery("pink")',
-      'Matches BN-15-PNK and BN-15-PRO-BUNDLE',
+      'Matches BN-15-PNK (Banana iPhone 15 Blossom Pink)',
       () => {
         const trie = new DSA.SearchTrie();
         Data.INITIAL_PRODUCTS.forEach((p) => trie.indexProduct(p));
@@ -78,7 +77,7 @@
       'Normal',
       'MergeSort Price Ascending',
       'mergeSortProducts(catalog, price asc)',
-      'First item <= ₱2,500 and array sorted non-decreasingly',
+      'First item = ₱18,990 (Classic 4S) and array sorted non-decreasingly',
       () => {
         const { sorted, comparisons } = DSA.mergeSortProducts(
           Data.INITIAL_PRODUCTS,
@@ -90,7 +89,7 @@
           if (sorted[i].price < sorted[i - 1].price) ordered = false;
         }
         return {
-          passed: ordered && sorted[0].price === 2490,
+          passed: ordered && sorted[0].price === 18990,
           actual: `Sorted ${sorted.length} items in ${comparisons} comparisons; min=₱${sorted[0].price}`
         };
       }
@@ -248,8 +247,8 @@
       'TC-11',
       'Boundary',
       'HashMap Auto-Rehash Scaling',
-      'Insert 10 items into initialCapacity=4 HashMap',
-      'Capacity doubles automatically while preserving all 10 keys',
+      'Insert all catalog products into initialCapacity=4 HashMap',
+      'Capacity doubles automatically while preserving all keys',
       () => {
         const map = makeMap();
         const stats = map.getStats();
